@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SSL · Safety Sales Link — PoC Mockup v3.0 (안전 강조 · 멀티에이전트 · 안전제출서류)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -1573,6 +1573,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 40px 120px; }
   text-align: center;
   padding: 40px 0;
   display: none;
+  scroll-margin-top: 96px;
 }
 .ssl-complete-wrap.visible { display: block; animation: fade-up 600ms var(--ssl-ease-emphasize); }
 @keyframes fade-up {
@@ -1731,6 +1732,134 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 40px 120px; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ===================================================================
+   Mobile / Responsive — 전체 7단계 흐름 모바일 대응 (≤768px)
+   =================================================================== */
+@media (max-width: 768px) {
+  /* --- base --- */
+  body { padding-right: 0; font-size: 14px; }
+  body.console-hidden { padding-right: 0; }
+
+  /* --- header → 2단 구성 (브랜드+타이머 / 스텝퍼) --- */
+  .ssl-header-inner {
+    display: flex; flex-wrap: wrap; align-items: center;
+    padding: 9px 14px; gap: 8px 10px;
+  }
+  .ssl-header-inner > div:first-child { flex: 1 1 auto; }
+  .ssl-brand { font-size: 15px; }
+  .ssl-brand-sub, .ssl-brand-dot { display: none; }
+  .ssl-nav-btn { height: 28px; padding: 0 9px; font-size: 11px; }
+  .ssl-timer { order: 2; font-size: 13px; }
+  .ssl-stepper { order: 3; width: 100%; justify-content: center; }
+  .ssl-step-dot { width: 22px; height: 22px; font-size: 11px; }
+  .ssl-step-dot.active { box-shadow: 0 0 0 3px rgba(230,0,18,0.12); }
+  .ssl-step-line { width: 13px; }
+
+  /* --- Agent Activity Console → 하단 시트 --- */
+  .ssl-console {
+    right: 0; left: 0; top: auto; bottom: 0;
+    width: auto; max-height: 60vh;
+    border-radius: var(--ssl-radius-lg) var(--ssl-radius-lg) 0 0;
+    border-bottom: none;
+  }
+  .ssl-console.collapsed { transform: translateY(100%); }
+  .ssl-console-reopen { right: 16px; bottom: 16px; top: auto; }
+
+  /* --- main / step container --- */
+  main { padding: 0 16px 72px; }
+  .ssl-step-section { padding: 32px 0; scroll-margin-top: 104px; }
+  .ssl-step-title { font-size: 23px; }
+  .ssl-step-hint { font-size: 14px; margin-bottom: 22px; }
+  .ssl-step-body { margin-top: 24px; }
+  .ssl-step-collapsed-summary { flex-wrap: wrap; gap: 6px 12px; }
+
+  /* --- 랜딩 페이지 --- */
+  .ssl-landing { min-height: auto; padding: 28px 0 56px; }
+  .ssl-landing-title { font-size: 29px; margin-bottom: 16px; }
+  .ssl-landing-sub { font-size: 14px; margin-bottom: 28px; }
+  .ssl-landing-sub br { display: none; }
+  .ssl-landing-cta { width: 100%; margin-bottom: 40px; }
+  .ssl-landing-features { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+  .ssl-landing-feature { padding: 18px; }
+  .ssl-landing-feature:hover { transform: none; }
+
+  /* --- 선택 카드 (Step 1~3) --- */
+  .ssl-card-grid,
+  .ssl-card-grid.two-up,
+  .ssl-card-grid.small-two { grid-template-columns: 1fr; gap: 14px; max-width: 100%; }
+  .ssl-select-card { padding: 20px; }
+  .ssl-select-card:hover { transform: none; }
+  .ssl-select-card-title { font-size: 18px; }
+  .ssl-select-card.safety-docs-card { min-height: 0; }
+  .ssl-multi-hint { margin-top: 14px; }
+
+  /* --- Step 4 입력 --- */
+  .ssl-step4-layout { grid-template-columns: 1fr; gap: 18px; }
+  .ssl-panel { padding: 18px; }
+  .ssl-panel-title { font-size: 16px; }
+  .ssl-form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ssl-product-grid { grid-template-columns: 1fr; }
+  .ssl-map-wrap { height: 300px; }
+  .ssl-discover-result { padding: 16px; }
+  .ssl-discover-grid { grid-template-columns: 84px 1fr; }
+
+  /* --- CTA 바 → 세로 스택, 버튼 전체폭 --- */
+  .ssl-cta-bar { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 24px; }
+  .ssl-cta-bar-text { text-align: center; }
+  .ssl-cta-bar .ssl-btn { width: 100%; }
+
+  /* --- Mission Control → 세로 트리 --- */
+  .ssl-mc { padding: 20px 16px; }
+  .ssl-mc-header { margin-bottom: 16px; }
+  .ssl-mc-title { font-size: 18px; }
+  .ssl-mc-grid { gap: 22px 0; }
+  .ssl-mc-tier { flex-direction: column; gap: 10px; width: 100%; }
+  .ssl-mc-tier .ssl-agent-card { min-width: 0; width: 100%; }
+  .ssl-mc-tier:not(:first-child)::before { top: -22px; height: 22px; }
+  .ssl-mc-log { max-height: 140px; }
+
+  /* --- Step 5 로딩 --- */
+  .ssl-loading-wrap { padding: 24px 18px; }
+  .ssl-loading-title { font-size: 19px; }
+
+  /* --- Step 6 결과 --- */
+  .ssl-result-grid,
+  .ssl-result-grid.three { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
+  .ssl-result-card { padding: 18px; }
+  .ssl-result-card.span-2 { grid-column: auto; }
+  .ssl-result-bignum { font-size: 30px; }
+  .ssl-toxic-row { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .ssl-matrix { font-size: 11.5px; }
+  .ssl-matrix th, .ssl-matrix td { padding: 7px 8px; }
+  .ssl-gauge-value { font-size: 32px; margin-top: -38px; }
+
+  /* --- Step 7 STOP / 완료 화면 --- */
+  .ssl-stop-list { max-width: 100%; }
+  .ssl-complete-wrap { padding: 28px 0; scroll-margin-top: 112px; }
+  .ssl-complete-title { font-size: 23px; }
+  .ssl-complete-sub { font-size: 14px; margin-bottom: 24px; }
+  .ssl-complete-stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 24px; }
+  .ssl-complete-stat { padding: 16px 12px; }
+  .ssl-complete-stat:nth-child(2n) { border-right: none; }
+  .ssl-complete-stat:nth-child(-n+2) { border-bottom: 1px solid var(--ssl-divider); }
+  .ssl-complete-stat-value { font-size: 24px; }
+  .ssl-complete-quote { font-size: 15px; margin-bottom: 24px; }
+  .ssl-download-section { max-width: 100%; }
+  .ssl-download-group { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
+  .ssl-download-actions { justify-content: space-between; }
+  .ssl-output-btns { flex-wrap: wrap; }
+  .ssl-reset-row { margin-top: 32px; }
+
+  /* --- Side Sheet / Modal / Footer --- */
+  .ssl-sheet { width: 100%; }
+  .ssl-sheet-body { padding: 18px; }
+  .ssl-modal-bg { padding: 14px; }
+  .ssl-modal { padding: 20px; max-height: 88vh; }
+  .ssl-modal-title { font-size: 18px; }
+  .doc-preview { padding: 16px; }
+  .ssl-footer { padding: 24px 16px; }
 }
 </style>
 </head>
@@ -2254,33 +2383,33 @@ const PRODUCT_CATALOG = {
   ]
 };
 
-/* 인프라 자동 탐색 시뮬레이션 결과 — ㈜한강빌딩관리 */
+/* 인프라 자동 탐색 시뮬레이션 결과 — 청호나이스 */
 const DISCOVERY_MOCK = {
-  업종: '시설관리업 (한국표준산업분류 N692)',
+  업종: '환경·건강 가전 제조·렌탈 (정수기·공기청정기·비데)',
   사업자번호: null, // 입력 시만 채워짐
-  본사: '서울 강남구 테헤란로 152',
-  직원: '482명 (2025)',
-  매출: '1,240억 원 (2025 사업보고서)',
-  건물유형: '오피스 (AI 추정)',
-  연면적: '28,400㎡ (AI 추정)',
-  주요설비: '전기실 · 냉각탑 · 소방설비 · 승강기 · 환기',
-  안전관리: '자체 관리 (부분 외주)',
+  본사: '서울 서초구 사임당로 28 (나이스빌딩)',
+  직원: '본사 1,200명+ · 전국 서비스 인력 수천 명',
+  매출: '5,034억 원 (2025, 역대 최대 실적)',
+  건물유형: '물류센터·서비스센터 (전국 54개 거점)',
+  연면적: '이천 중앙물류센터 18,000㎡ 외 53개소',
+  주요설비: '중앙물류센터 1 · 권역물류센터 4 · 전국 서비스센터 48 · 본사 1',
+  안전관리: '다수 업체 분산 운영 → 단일 통합 발주 검토',
   안전이력: [
-    { date: '2026.03', text: '전기실 정전 사고 1건 (서울 강남)' },
-    { date: '2025.11', text: '산재 보고 2건 (요추부상)' },
-    { date: '2024.06', text: '행정처분 1건 (소방 점검 미이행)' }
+    { date: '2025.02', text: '이천 중앙물류센터 증설 투자 발표 — 보안 강화 니즈 증가' },
+    { date: '업종 통계', text: '물류센터 업종 산재 발생률 제조·유통 평균 1.4배 (KOSHA)' },
+    { date: '법령 동향', text: '중대재해처벌법 50인 미만 확대 적용 — 도급 안전책임 강화' }
   ],
-  인증: 'ISO 9001 (유효) · OHSAS 18001 (만료, 갱신 미실시) · ESG 안전 영역 BBB',
-  키워드: ['안전 외주 확대', '전기 노후화 대응', '중처법 50인 미만 확대', 'OHSAS 갱신'],
+  인증: 'ISO 45001 안전보건 도입 검토 · 보안·경비 통합 RFP 발행 (CHNI-RFP-SEC-2025-0301)',
+  키워드: ['보안·경비 통합', '물류센터 안전', '중처법 대응', '54개 거점 표준화'],
   출처: '국세청 · DART · KOSHA · 환경부 · 네이버 뉴스'
 };
 
 const DISCOVERY_LOG_STEPS = [
-  { src: '국세청 사업자 정보', text: '㈜한강빌딩관리 · 시설관리업 (확인)' },
-  { src: 'DART 전자공시', text: '2025 사업보고서 추출 (직원 482명, 매출 1,240억)' },
-  { src: 'KOSHA', text: '2025년 산재 2건 / 2024년 1건 확인' },
-  { src: '환경부', text: '2024.06 소방 점검 미이행 행정처분 1건' },
-  { src: '네이버 뉴스', text: '관련 보도 3건 수집' }
+  { src: '국세청 사업자 정보', text: '청호나이스(주) · 환경·건강 가전 제조·렌탈 (확인)' },
+  { src: 'DART 전자공시', text: '2025 매출 5,034억 · 영업이익 453억 추출' },
+  { src: 'KOSHA', text: '물류센터 업종 산재 발생률 평균 1.4배 확인' },
+  { src: '환경부', text: '행정처분 이력 조회 — 특이사항 없음' },
+  { src: '네이버 뉴스', text: '이천 물류센터 증설 등 관련 보도 3건 수집' }
 ];
 
 const AGENT_META = {
@@ -2318,26 +2447,23 @@ const INDUSTRY_DISTRIBUTION = {
 };
 
 const TOXIC_CLAUSES = [
-  { quote: '"을은 모든 안전사고에 대해 단독으로 책임을 진다"', law: '산안법 제63조 · 도급인 책임 위배', risk: 'high', label: '위험 상' },
-  { quote: '"갑의 시설 결함으로 인한 사고도 수급인이 전적으로 배상한다"', law: '민법 제758조 (공작물 점유자 책임)', risk: 'high', label: '위험 상' },
-  { quote: '"행정처분에 따른 비용은 전액 을이 부담한다"', law: '행정대집행법 제2조', risk: 'mid', label: '위험 중' },
-  { quote: '"계약 범위 외 업무도 갑의 요청 시 을이 수행한다"', law: '계약범위 일방 확대', risk: 'mid', label: '위험 중' },
-  { quote: '"갑은 사전 통지 없이 계약을 해지할 수 있다"', law: '민법 제550조 (해지권 남용)', risk: 'low', label: '위험 하' }
+  { quote: '"수급인은 경비원에 대한 근로기준법상 사용자 의무를 전적으로 부담한다" (과업지시서 4.3조)', law: '산안법 제63조 · 근로기준법 제2조 — 도급사업주 의무 귀속 여부 검토 필요', risk: 'mid', label: '위험 중' },
+  { quote: '"생체인식 데이터는 발주처 동의 없이 수급인 시스템에 원본 저장 불가" (과업지시서 7.2.3조)', law: '개인정보보호법 제23조 — 민감정보 처리·기술 아키텍처 사전 조율 필요', risk: 'mid', label: '위험 중' }
 ];
 
 const MATCHING_MATRIX = [
-  { req: '출입통제 24/7 무인 운영', cap: '24/7 AI 통합관제센터', match: 'ok', label: '완벽 충족' },
-  { req: '화재 자동 감지 + 즉시 출동', cap: 'ISO 45001 + 전국 230개 출동대', match: 'ok', label: '완벽 충족' },
-  { req: 'CCTV 1,200대 통합 관제', cap: '에스원 통합관제 플랫폼 SECOM5000', match: 'ok', label: '완벽 충족' },
-  { req: '연 안전점검 보고서 분기 제출', cap: '소방시설관리업 + 정기 보고 체계', match: 'ok', label: '완벽 충족' },
-  { req: '사이버 보안 통합 운영', cap: 'ISMS-P 미보유 (현재)', match: 'mid', label: '부분 충족' },
-  { req: '의료 폐기물 처리 운영', cap: '미보유', match: 'bad', label: '미보유' }
+  { req: '기계경비 24/365 · 도심 15분 출동', cap: '전국 230개 출동대 · 평균 도심 12분 실적', match: 'ok', label: '완벽 충족' },
+  { req: 'CCTV 4MP(물류)·2MP(센터) · 30일 저장', cap: '자체 제조 S-Eye 시리즈 · 60일 저장 제공', match: 'ok', label: '완벽 충족' },
+  { req: '출입통제 스마트카드+지문 이중 인증', cap: 'MIFARE+지문 통합 솔루션 자체 개발', match: 'ok', label: '완벽 충족' },
+  { req: 'PSIM 통합 관제 플랫폼 연계', cap: 'S-Guard PSIM · 발주처 전용 포털 제공', match: 'ok', label: '완벽 충족' },
+  { req: '기계경비 가동률 99.5% 이상', cap: '실적 기준 99.8% (과거 3년 평균)', match: 'ok', label: '완벽 충족' },
+  { req: 'ERP/시설관리 시스템 API 연계', cap: 'REST API 제공 · 연계 상세 기술 협의', match: 'mid', label: '부분 충족' }
 ];
 
 const INTEL_NEWS = [
-  { date: '2026-04-22', text: '한강건설그룹, ESG 평가 \"안전\" 영역 BBB로 상향 — 안전 관리 외주 강화 시사' },
-  { date: '2026-03-18', text: '한강빌딩관리, 전기실 노후화로 인한 정전 사고 1회 (서울 강남)' },
-  { date: '2026-02-10', text: '중대재해처벌법 개정안, 상시 인력 50인 미만 사업장으로 확대 적용 — 26.6월 시행' }
+  { date: '2025-02', text: '청호나이스, 이천 중앙물류센터 증설 투자 발표 — 보안·경비 강화 니즈 증가' },
+  { date: '업종 동향', text: '물류센터 업종 산업재해 발생률 제조·유통 평균 1.4배 (KOSHA 통계)' },
+  { date: '법령 동향', text: '중대재해처벌법 50인 미만 사업장 전면 적용 — 도급 안전관리 책임 강화' }
 ];
 
 /* v3 — Step 6 신규 결과 카드용 데이터 */
@@ -2762,11 +2888,15 @@ function setStep(n) {
 
 function showStep(n) {
   const sec = document.getElementById('step-' + n);
+  if (!sec) return;
   sec.style.display = '';
+  // 이전 스텝을 먼저 접어 문서 레이아웃을 확정한다 (스크롤 위치 어긋남 방지)
+  collapsePrevSteps(n);
   requestAnimationFrame(() => sec.classList.add('visible'));
+  // 레이아웃이 안정된 뒤 한 번만 스크롤
   setTimeout(() => {
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 200);
+  }, 60);
 }
 
 function collapsePrevSteps(currentStep) {
@@ -2838,7 +2968,6 @@ function selectDivision(div) {
   }, 500);
   setStep(2);
   showStep(2);
-  setTimeout(() => collapsePrevSteps(2), 700);
 }
 
 /* ===== Step 2 ===== */
@@ -2851,7 +2980,6 @@ function selectDealType(t) {
   document.getElementById('step-2-summary').textContent = name + ' 선택됨';
   setStep(3);
   showStep(3);
-  setTimeout(() => collapsePrevSteps(3), 700);
 }
 
 /* ===== Step 3 ===== */
@@ -2872,7 +3000,6 @@ function goToStep4() {
   buildStep4Left();
   setStep(4);
   showStep(4);
-  setTimeout(() => collapsePrevSteps(4), 700);
   updateStep4Readiness();
 }
 
@@ -2971,7 +3098,7 @@ function buildSecurityInputs() {
       <p style="font-size:12px;color:var(--ssl-text-tertiary);margin-bottom:12px">특정 고객사를 타겟팅한다면 상호명만으로 AI가 기업 정보·안전 이력·인증을 자동으로 찾아냅니다.</p>
       <div class="ssl-field">
         <label class="ssl-field-label">고객사명</label>
-        <input class="ssl-input" id="inp-company" placeholder="예: ㈜한강빌딩관리" oninput="state.companyInfo.name=this.value">
+        <input class="ssl-input" id="inp-company" placeholder="예: 청호나이스" oninput="state.companyInfo.name=this.value">
       </div>
       <button class="ssl-btn ssl-btn-lg ssl-btn-primary" style="width:100%;margin-top:12px" id="btn-discover" onclick="runAutoDiscover()">🔍 AI 자동 탐색 시작</button>
       <div class="ssl-discover-collapsible">
@@ -3083,7 +3210,7 @@ function buildInfraInputs() {
       <p style="font-size:12px;color:var(--ssl-text-tertiary);margin-bottom:12px">고객사명만 알아도 AI가 기업 정보·안전 이력·인증을 자동으로 찾아냅니다.</p>
       <div class="ssl-field">
         <label class="ssl-field-label">고객사명<span class="req">*</span></label>
-        <input class="ssl-input" id="inp-company" placeholder="예: ㈜한강빌딩관리" value="㈜한강빌딩관리" oninput="state.companyInfo.name=this.value; updateStep4Readiness()">
+        <input class="ssl-input" id="inp-company" placeholder="예: 청호나이스" value="청호나이스" oninput="state.companyInfo.name=this.value; updateStep4Readiness()">
         <p style="font-size:11px;color:var(--ssl-text-tertiary);margin-top:4px">영업담당자가 알고 있는 회사명만 입력해도 됩니다.</p>
       </div>
       <button class="ssl-btn ssl-btn-xl ssl-btn-primary" style="width:100%;margin-top:14px" id="btn-discover" onclick="runAutoDiscover()">🔍 AI 자동 탐색 시작</button>
@@ -3181,7 +3308,7 @@ function runAutoDiscover() {
       state.discoveryStatus = 'done';
       state.discoveryResult = { ...DISCOVERY_MOCK, 사업자번호: state.companyInfo.bizNo || null };
       state.discoveryAccuracy = state.companyInfo.bizNo ? 'high' : 'est';
-      state.companyInfo.buildingType = '오피스'; // A3 추정값 → 본문 치환자에 반영
+      state.companyInfo.buildingType = '물류센터'; // A3 추정값 → 본문 치환자에 반영
       state.agents.A3.state = 'done';
       state.agents.A3.summary = '18개 항목 자동 채움';
       state.agents.A3.time = parseFloat(elapsed);
@@ -3594,7 +3721,6 @@ function startAnalysis() {
   startTimer();
   setStep(5);
   showStep(5);
-  setTimeout(() => collapsePrevSteps(5), 700);
 
   // A0 오케스트레이터 실행 시작
   state.agents.A0.state = 'running';
@@ -3938,7 +4064,6 @@ function stopTimer() {
 function goToStep6() {
   setStep(6);
   showStep(6);
-  setTimeout(() => collapsePrevSteps(6), 700);
   renderResultCards();
   renderSectionSelector();
   renderDraftAccordion();
@@ -4164,7 +4289,7 @@ function renderDraftAccordion() {
       .replace(/__RISK__/g, state.selectedHotspot?.risk || 87)
       .replace(/__VICTIMS__/g, state.selectedHotspot?.victims || 142)
       .replace(/__SECTOR__/g, state.selectedHotspot?.sector || '오피스')
-      .replace(/__COMPANY__/g, state.companyInfo.name || '㈜한강빌딩관리')
+      .replace(/__COMPANY__/g, state.companyInfo.name || '청호나이스')
       .replace(/__BUILDING_TYPE__/g, state.companyInfo.buildingType || '오피스');
     const pins = (body.match(/asset-pin/g) || []).length;
     return `
@@ -4192,7 +4317,6 @@ function combinationKey() {
 function goToStep7() {
   setStep(7);
   showStep(7);
-  setTimeout(() => collapsePrevSteps(7), 700);
   renderStopList();
 }
 
@@ -4282,13 +4406,21 @@ function finalApprove() {
   document.getElementById('stat-sections').textContent = `${state.selectedSections.size}개`;
   document.getElementById('stat-output').textContent = `${state.selectedAssets.size}건`;
 
-  // CTA 바 숨기고 완료 화면 노출
+  // STOP 체크리스트·CTA 바를 숨겨 완료 화면만 깔끔하게 노출
   document.getElementById('approve-btn').style.display = 'none';
   document.getElementById('stop-status').textContent = '✅ 안전 멈춤 조건 전체 확인 — 최종 출력이 가능합니다.';
-  document.getElementById('complete-wrap').classList.add('visible');
-  setTimeout(() => {
-    document.getElementById('complete-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 200);
+  const _s7 = document.getElementById('step-7');
+  const _stopList = document.getElementById('stop-list');
+  if (_stopList) _stopList.style.display = 'none';
+  const _s7cta = _s7 ? _s7.querySelector('.ssl-cta-bar') : null;
+  if (_s7cta) _s7cta.style.display = 'none';
+  // 완료 화면 노출
+  const _cw = document.getElementById('complete-wrap');
+  _cw.classList.add('visible');
+  // 위 요소를 먼저 숨겨 레이아웃을 확정한 뒤, 헤더에 가리지 않게 한 번만 스크롤
+  requestAnimationFrame(() => setTimeout(() => {
+    _cw.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80));
   showMiniToast('🎉', '문서 작성이 완료되었습니다. 미리보기·다운로드로 확인하세요.');
 }
 
@@ -4360,7 +4492,12 @@ function buildReportBody(company, region) {
 }
 
 function openDocPreview(type) {
-  const company = state.companyInfo.name || (state.division === 'infra' ? '㈜한강빌딩관리' : `${state.selectedRegion || '강남구'} 영업 대상`);
+  if (type === 'customer') {
+    // 고객제출용 — 실제 생성된 제안서 HTML을 새 탭으로 열기
+    window.open('청호나이스_보안경비_제안서_고객제출용.html', '_blank');
+    return;
+  }
+  const company = state.companyInfo.name || (state.division === 'infra' ? '청호나이스' : `${state.selectedRegion || '강남구'} 영업 대상`);
   const region = state.selectedRegion || '강남구';
   const isReport = type === 'report';
   const docLabel = isReport ? '분석리포트' : '고객제출용 문서';
@@ -4390,8 +4527,27 @@ function downloadDoc(type) {
   const sel = document.getElementById(isReport ? 'ext-report' : 'ext-customer');
   const ext = (sel && sel.value) || 'pdf';
   const extName = { pdf: 'PDF', pptx: 'PPTX', docx: 'DOCX' }[ext] || ext.toUpperCase();
-  const label = isReport ? '분석리포트' : '고객제출용 문서';
-  showMiniToast('⬇', `${label}을(를) ${extName} 형식으로 내려받습니다. (PoC 시뮬레이션 — 실제 파일 생성은 Phase 2)`);
+  if (isReport) {
+    // 분석리포트 — 내부 검토용 (수주확률·독소조항 포함), Phase 2 실연동 예정
+    showMiniToast('⬇', `분석리포트를 ${extName} 형식으로 내려받습니다. (PoC 시뮬레이션 — 내부 검토용)`);
+    return;
+  }
+  // 고객제출용 — 실제 생성된 청호나이스 제안서 파일을 형식별로 내려받음
+  const file = '청호나이스_보안경비_제안서_고객제출용.' + ext;
+  const href = encodeURI('./' + file);
+  try {
+    const a = document.createElement('a');
+    a.href = href;
+    a.setAttribute('download', file);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.remove(); }, 200);
+  } catch (e) {
+    window.open(href, '_blank');
+  }
+  showMiniToast('⬇', `고객제출용 제안서를 ${extName} 형식으로 내려받습니다. (${file})`);
 }
 
 function closeDocModal(e) {
@@ -4434,6 +4590,14 @@ window.addEventListener('DOMContentLoaded', () => {
   renderMissionControl();
   setupFileDrop();        // 우측 패널 업로드 존은 정적 DOM — 1회 바인딩
   setStep(1);
+  // 모바일(≤768px): Agent 콘솔을 기본 닫힘 상태로 — 에이전트 진행 상황은
+  // Step 5 Mission Control 전체화면에서 확인. 우하단 🧠 버튼으로 언제든 열 수 있음.
+  if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+    state.consoleOpen = false;
+    document.getElementById('agent-console').classList.add('collapsed');
+    document.getElementById('console-reopen').classList.add('visible');
+    document.body.classList.add('console-hidden');
+  }
 });
 </script>
 <!-- SSL PoC Mockup v3.0 — end of document -->
